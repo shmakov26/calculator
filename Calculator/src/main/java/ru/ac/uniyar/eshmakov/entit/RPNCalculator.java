@@ -7,6 +7,9 @@ import java.util.*;
 
 public class RPNCalculator {
 
+    private RPNCalculator() {
+    }
+
     public static Fraction evaluate(List<Token> rpn) {
         Deque<Fraction> stack = new ArrayDeque<>();
 
@@ -52,7 +55,7 @@ public class RPNCalculator {
             System.out.println();
             return resalt;
         } catch (RuntimeException e) {
-            throw new RuntimeException(e.getMessage());
+            throw new ArithmeticException(e.getMessage());
         }
     }
 }

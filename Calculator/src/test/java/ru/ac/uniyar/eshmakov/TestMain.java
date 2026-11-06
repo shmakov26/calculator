@@ -2,7 +2,10 @@ package ru.ac.uniyar.eshmakov;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import ru.ac.uniyar.eshmakov.entit.Converter;
 import ru.ac.uniyar.eshmakov.entit.RPNCalculator;
+import ru.ac.uniyar.eshmakov.entit.Tokenizer;
 
 public class TestMain {
     @Test
@@ -64,4 +67,18 @@ public class TestMain {
         Fraction resalt = RPNCalculator.calculate("21 + (5 * 4 + (5 - 4) * 3 + (6 - 8))");
         assertEquals("42", resalt.toString());
     }
+
+    @Test
+    void testRPN1 () {
+        String rpn = Converter.toRPN(Tokenizer.tokenize("21 + (5 * 4 + (5 - 4) * 3 + (6 - 8))")).toString();
+        assertEquals("[21, 5, 4, *, 5, 4, -, 3, *, +, 6, 8, -, +, +]", rpn);
+    }
+
+    @Test
+    void testRPN2 () {
+        String rpn = Converter.toRPN(Tokenizer.tokenize("2 * (3 + 4) - 5")).toString();
+        assertEquals("[2, 3, 4, +, *, 5, -]", rpn);
+    }
+
+
 }
