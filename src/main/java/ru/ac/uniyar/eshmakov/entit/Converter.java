@@ -28,6 +28,7 @@ public class Converter {
                 case OPERATOR -> processOperator(t, output, stack);
                 case L_PAREN -> stack.push(t);
                 case R_PAREN -> processRightParenthesis(output, stack);
+                default -> throw new IllegalArgumentException("Неизвестный тип токена: " + t.getType());
             }
         }
 
